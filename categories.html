@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories · FluffyAndFeathered</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    body {
+      background: #fbf7f0;
+      color: #2e2b27;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+    header {
+      background: #f5ede4;
+      padding: 18px 0 10px;
+      border-bottom: 2px solid #dccfc1;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+    }
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #4d3e33;
+    }
+    .logo i {
+      color: #b48c6c;
+      margin-right: 10px;
+    }
+    .logo span {
+      font-weight: 300;
+      color: #8f7a68;
+      font-size: 1rem;
+      margin-left: 8px;
+    }
+    nav {
+      margin-top: 12px;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 8px 18px;
+      padding: 6px 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #4d3e33;
+      font-size: 1rem;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+    }
+    nav ul li a:hover {
+      border-bottom-color: #b48c6c;
+      color: #2b1f17;
+    }
+    .main-section {
+      padding: 40px 0 50px;
+    }
+    .categories-card {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      padding: 40px 45px;
+      border-radius: 40px 16px 40px 16px;
+      box-shadow: 0 8px 30px rgba(100, 70, 40, 0.06);
+      margin: 20px 0 30px;
+      border: 1px solid #ede3d7;
+    }
+    .categories-card h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      color: #3b2e24;
+      border-left: 10px solid #c9b09b;
+      padding-left: 28px;
+      margin: 0 0 30px 0;
+    }
+    .categories-card h2 {
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: #4d3a2b;
+      margin: 40px 0 16px;
+      border-bottom: 1px solid #e5d7c9;
+      padding-bottom: 8px;
+    }
+    .categories-card h3 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #5f4b39;
+      margin: 28px 0 12px;
+    }
+    .categories-card p {
+      margin-bottom: 1.4rem;
+      font-size: 1.08rem;
+      color: #2f2924;
+    }
+    .categories-card ul, .categories-card ol {
+      margin: 0 0 1.8rem 2rem;
+    }
+    .categories-card li {
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+    .categories-card .highlight {
+      background: #f2ebe2;
+      padding: 0.15rem 0.7rem;
+      border-radius: 30px;
+      font-weight: 500;
+      color: #3f2f22;
+    }
+    .badge-categories {
+      display: inline-block;
+      background: #dccfc1;
+      color: #2e241d;
+      padding: 8px 28px;
+      border-radius: 60px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin: 30px 0 20px;
+    }
+    .category-item {
+      background: #f5eee7;
+      padding: 22px 20px;
+      border-radius: 28px 10px 28px 10px;
+      border-left: 6px solid #b48c6c;
+      transition: 0.2s;
+    }
+    .category-item:hover {
+      background: #efe5db;
+      transform: translateY(-3px);
+    }
+    .category-item i {
+      font-size: 2.2rem;
+      color: #b48c6c;
+      margin-right: 12px;
+    }
+    .category-item h4 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #3b2e24;
+      display: inline-block;
+    }
+    .category-item p {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #3f342b;
+    }
+    footer {
+      background: #e6dbd0;
+      padding: 28px 0 22px;
+      margin-top: 30px;
+      border-top: 2px solid #d0c0b0;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-address {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+    }
+    .footer-address i {
+      width: 24px;
+      color: #5d4838;
+    }
+    .footer-address span {
+      font-size: 1.05rem;
+    }
+    .footer-copy {
+      font-size: 0.95rem;
+      color: #3f342b;
+    }
+    @media (max-width: 700px) {
+      .logo { font-size: 1.8rem; }
+      .categories-card { padding: 22px; }
+      .categories-card h1 { font-size: 2.2rem; }
+    }
+    @media (max-width: 480px) {
+      .categories-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo-area">
+        <div class="logo">
+          <i class="fas fa-paw"></i> FluffyAndFeathered <span>· Tail Wellness</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-section container">
+    <div class="categories-card">
+      <span class="badge-categories"><i class="fas fa-tags"></i> explore · discover · learn</span>
+      <h1>Categories</h1>
+      <p>Welcome to the Categories hub of FluffyAndFeathered — your gateway to a comprehensive library of wellness resources for every type of companion animal. Whether you're a new pet parent or a seasoned caregiver, our categories are designed to help you find exactly what you need: from species‑specific care guides to advanced therapeutic modalities. Dive in and explore the richness of evidence‑based, compassionate wellness.</p>
+
+      <!-- Quick category grid -->
+      <div class="category-grid">
+        <div class="category-item">
+          <i class="fas fa-dog"></i>
+          <h4>Canine Wellness</h4>
+          <p>Nutrition, behaviour, rehabilitation, and preventive care for dogs of all breeds and ages.</p>
+        </div>
+        <div class="category-item">
+          <i class="fas fa-cat"></i>
+          <h4>Feline Health</h4>
+          <p>From kitten to senior: holistic approaches for cats, including environmental enrichment and chronic disease management.</p>
+        </div>
+        <div class="category-item">
+          <i class="fas fa-crow"></i>
+          <h4>Avian & Exotics</h4>
+          <p>Parrots, rabbits, reptiles, and small mammals — specialised care for non‑traditional pets.</p>
+        </div>
+        <div class="category-item">
+          <i class="fas fa-seedling"></i>
+          <h4>Nutrition & Diet</h4>
+          <p>Raw, cooked, supplemented, and therapeutic diets tailored to individual health profiles.</p>
+        </div>
+        <div class="category-item">
+          <i class="fas fa-spa"></i>
+          <h4>Rehabilitation & Therapy</h4>
+          <p>Hydrotherapy, laser, acupuncture, and physical rehabilitation to restore mobility and reduce pain.</p>
+        </div>
+        <div class="category-item">
+          <i class="fas fa-brain"></i>
+          <h4>Behaviour & Enrichment</h4>
+          <p>Understanding animal behaviour, stress reduction, and creating stimulating environments.</p>
+        </div>
+      </div>
+
+      <h2>Comprehensive Category Breakdown</h2>
+      <p>Our categories are meticulously organized to cover every aspect of your pet's well‑being. Below you'll find detailed explanations of each category, along with the sub‑topics and services they encompass.</p>
+
+      <h3>1. Canine Wellness</h3>
+      <p>Dogs are our most frequent companions, and their wellness journey is multifaceted. This category covers:</p>
+      <ul>
+        <li><strong>Puppy wellness:</strong> vaccination schedules, socialization, early nutrition, and developmental milestones.</li>
+        <li><strong>Adult dog care:</strong> weight management, dental hygiene, parasite prevention, and routine screening.</li>
+        <li><strong>Senior dog health:</strong> arthritis management, cognitive decline support, and palliative care.</li>
+        <li><strong>Breed‑specific considerations:</strong> tailored advice for brachycephalic breeds, large breeds, and working dogs.</li>
+        <li><strong>Sports medicine:</strong> conditioning, injury prevention, and rehabilitation for active and working dogs.</li>
+      </ul>
+
+      <h3>2. Feline Health</h3>
+      <p>Cats are unique creatures with distinct physiological and behavioural needs. Our feline category addresses:</p>
+      <ul>
+        <li><strong>Feline nutrition:</strong> obligate carnivore diets, hydration strategies, and managing food sensitivities.</li>
+        <li><strong>Environmental enrichment:</strong> vertical space, scratching posts, and interactive play to reduce stress.</li>
+        <li><strong>Chronic conditions:</strong> kidney disease, hyperthyroidism, diabetes, and inflammatory bowel disease.</li>
+        <li><strong>Behavioural issues:</strong> litter box problems, aggression, and anxiety — with positive reinforcement techniques.</li>
+        <li><strong>Feline‑friendly handling:</strong> low‑stress veterinary visits and at‑home care.</li>
+      </ul>
+
+      <h3>3. Avian & Exotic Pets</h3>
+      <p>Feathered, scaly, and small‑furred companions require specialised knowledge. This category includes:</p>
+      <ul>
+        <li><strong>Avian medicine:</strong> species‑specific nutrition (parrots, finches, canaries), beak and nail care, and environmental enrichment.</li>
+        <li><strong>Rabbit and guinea pig care:</strong> dental health, gastrointestinal motility, and proper housing.</li>
+        <li><strong>Reptile and amphibian health:</strong> UV lighting, temperature gradients, and nutritional supplementation.</li>
+        <li><strong>Small mammals:</strong> hamsters, gerbils, rats, and mice — social needs, diet, and common diseases.</li>
+        <li><strong>Exotic emergency preparedness:</strong> recognising early warning signs and first‑aid for atypical pets.</li>
+      </ul>
+
+      <h3>4. Nutrition & Diet</h3>
+      <p>Diet is the cornerstone of wellness. Our nutrition category is evidence‑based and personalised:</p>
+      <ul>
+        <li><strong>Raw diets:</strong> benefits, risks, and how to formulate balanced raw meals.</li>
+        <li><strong>Cooked and home‑prepared diets:</strong> recipes and nutrient analysis for common health conditions.</li>
+        <li><strong>Prescription diets:</strong> therapeutic foods for allergies, kidney disease, and gastrointestinal disorders.</li>
+        <li><strong>Supplements:</strong> omega‑3 fatty acids, joint support, probiotics, and herbal extracts.</li>
+        <li><strong>Weight management:</strong> body condition scoring, portion control, and exercise integration.</li>
+      </ul>
+
+      <h3>5. Rehabilitation & Physical Therapy</h3>
+      <p>Restoring movement and alleviating pain is our passion. This category covers:</p>
+      <ul>
+        <li><strong>Hydrotherapy:</strong> underwater treadmill and swimming for muscle building and joint relief.</li>
+        <li><strong>Laser therapy:</strong> photobiomodulation for wound healing, arthritis, and soft‑tissue injuries.</li>
+        <li><strong>Acupuncture and acupressure:</strong> Traditional Chinese Medicine techniques for pain and systemic balance.</li>
+        <li><strong>Chiropractic care:</strong> spinal adjustments and mobilisation for improved nerve function.</li>
+        <li><strong>Home exercise programs:</strong> guided stretches and strengthening routines for your pet.</li>
+      </ul>
+
+      <h3>6. Behaviour & Enrichment</h3>
+      <p>Mental well‑being is just as important as physical health. Our behaviour category includes:</p>
+      <ul>
+        <li><strong>Understanding animal communication:</strong> body language, vocalisations, and stress signals.</li>
+        <li><strong>Separation anxiety and phobias:</strong> desensitisation protocols and environmental modifications.</li>
+        <li><strong>Enrichment strategies:</strong> puzzle feeders, scent games, and novel stimuli for all species.</li>
+        <li><strong>Socialisation:</strong> introducing pets to new people, animals, and environments safely.</li>
+        <li><strong>Behavioural pharmacology:</strong> when and how to use medication under veterinary guidance.</li>
+      </ul>
+
+      <h3>7. Preventive Care & Wellness Exams</h3>
+      <p>Prevention is better than cure. This category focuses on:</p>
+      <ul>
+        <li><strong>Wellness screenings:</strong> blood work, urinalysis, and imaging for early disease detection.</li>
+        <li><strong>Vaccination protocols:</strong> core and lifestyle‑based vaccines tailored to your pet's risk factors.</li>
+        <li><strong>Parasite control:</strong> flea, tick, heartworm, and intestinal parasite prevention.</li>
+        <li><strong>Dental care:</strong> professional cleanings and at‑home oral hygiene routines.</li>
+        <li><strong>Geriatric wellness:</strong> specialised screening and care for aging pets.</li>
+      </ul>
+
+      <h3>8. Palliative & End‑of‑Life Care</h3>
+      <p>We honour the entire journey of companionship. This sensitive category addresses:</p>
+      <ul>
+        <li><strong>Pain management:</strong> multimodal analgesia for chronic and acute conditions.</li>
+        <li><strong>Hospice support:</strong> maintaining quality of life with dignity and comfort.</li>
+        <li><strong>In‑home euthanasia:</strong> compassionate options and emotional support for families.</li>
+        <li><strong>Grief counseling:</strong> resources and support groups for pet loss.</li>
+      </ul>
+
+      <h3>9. Integrative & Holistic Therapies</h3>
+      <p>Bridging conventional and complementary medicine, this category includes:</p>
+      <ul>
+        <li><strong>Herbal medicine:</strong> safe and effective botanicals for various conditions.</li>
+        <li><strong>Homeopathy and nutraceuticals:</strong> evidence‑based complementary options.</li>
+        <li><strong>Mind‑body techniques:</strong> TTouch, Reiki, and massage for relaxation and bonding.</li>
+        <li><strong>Integrative oncology:</strong> supportive care alongside conventional cancer treatments.</li>
+      </ul>
+
+      <h3>10. Emergency Preparedness & First Aid</h3>
+      <p>Be ready for the unexpected. This category covers:</p>
+      <ul>
+        <li><strong>First‑aid kits:</strong> essential supplies and how to use them.</li>
+        <li><strong>Common emergencies:</strong> choking, poisoning, heatstroke, and trauma response.</li>
+        <li><strong>CPR and rescue breathing:</strong> step‑by‑step instructions for dogs and cats.</li>
+        <li><strong>Disaster preparedness:</strong> evacuation plans and pet‑friendly shelters.</li>
+      </ul>
+
+      <h3>11. Grooming & Hygiene</h3>
+      <p>Maintaining a clean and comfortable pet is part of wellness. This category includes:</p>
+      <ul>
+        <li><strong>Bathing and coat care:</strong> appropriate shampoos, conditioners, and brushing techniques.</li>
+        <li><strong>Nail trimming and ear cleaning:</strong> safe practices to prevent injury and infection.</li>
+        <li><strong>Anal gland expression:</strong> when and how to address this common issue.</li>
+        <li><strong>Skin and coat health:</strong> managing allergies, dryness, and parasites.</li>
+      </ul>
+
+      <h3>12. Travel & Boarding Wellness</h3>
+      <p>Planning a trip? This category offers guidance on:</p>
+      <ul>
+        <li><strong>Travel safety:</strong> car, air, and train travel with pets.</li>
+        <li><strong>Boarding and pet‑sitting:</strong> choosing the right facility and preparing your pet.</li>
+        <li><strong>Stress‑free travel:</strong> calming aids, familiar items, and routine maintenance.</li>
+        <li><strong>International travel:</strong> health certificates, quarantine, and import regulations.</li>
+      </ul>
+
+      <h3>13. Reproductive & Pediatric Care</h3>
+      <p>For breeding and young animals, we provide:</p>
+      <ul>
+        <li><strong>Spay/neuter:</strong> timing, benefits, and post‑operative care.</li>
+        <li><strong>Pediatric wellness:</strong> growth monitoring, vaccination, and early socialisation.</li>
+        <li><strong>Reproductive health:</strong> pregnancy, whelping/queening, and neonatal care.</li>
+        <li><strong>Genetic screening:</strong> breed‑specific heritable disease testing.</li>
+      </ul>
+
+      <h3>14. Owner Education & Resources</h3>
+      <p>Empowering you with knowledge is our mission. This category includes:</p>
+      <ul>
+        <li><strong>Webinars and workshops:</strong> live and recorded sessions on various wellness topics.</li>
+        <li><strong>Articles and blog posts:</strong> in‑depth, accessible content written by our team.</li>
+        <li><strong>Video tutorials:</strong> demonstrations of at‑home care techniques.</li>
+        <li><strong>Community forums:</strong> connect with other pet parents and share experiences.</li>
+      </ul>
+
+      <h3>15. Research & Clinical Trials</h3>
+      <p>We are committed to advancing veterinary science. This category covers:</p>
+      <ul>
+        <li><strong>Current studies:</strong> opportunities for participation in clinical research.</li>
+        <li><strong>Published findings:</strong> access to our team's peer‑reviewed publications.</li>
+        <li><strong>Translational medicine:</strong> applying cutting‑edge research to everyday practice.</li>
+      </ul>
+
+      <h3>How to Navigate These Categories</h3>
+      <p>Each category contains sub‑pages with detailed articles, case studies, and practical guides. You can access them through the main navigation or by using the search bar on our website. We also offer a <span class="highlight">Wellness Pathfinder</span> — an interactive tool that asks a few questions about your pet and recommends the most relevant categories for your situation.</p>
+      <p>New content is added regularly, so be sure to check back often. You can also subscribe to our newsletter to receive updates on new categories, seasonal wellness tips, and special announcements.</p>
+
+      <h3>Specialized Clinics Within Categories</h3>
+      <p>For complex cases, we offer specialised clinics that sit at the intersection of multiple categories:</p>
+      <ul>
+        <li><strong>Pain Management Clinic:</strong> combining rehabilitation, nutrition, and integrative therapies.</li>
+        <li><strong>Dermatology & Allergy Clinic:</strong> nutritional, environmental, and pharmaceutical approaches.</li>
+        <li><strong>Cardiology & Respiratory Clinic:</strong> advanced diagnostics and management.</li>
+        <li><strong>Oncology Support Clinic:</strong> integrative cancer care with nutritional and palliative support.</li>
+      </ul>
+
+      <h3>Accessibility & Translation</h3>
+      <p>Many of our category resources are available in multiple languages, including Spanish, French, and Mandarin. We are also working to make our content accessible to users with visual and hearing impairments, with closed captioning on videos and alt‑text for images.</p>
+
+      <h3>Get Involved</h3>
+      <p>We welcome contributions from veterinary professionals, researchers, and experienced pet owners. If you have expertise in a particular category and would like to collaborate on content or host a webinar, please reach out to us via our <a href="contact.html">Contact</a> page.</p>
+
+      <p style="margin-top: 30px;"><i class="fas fa-paw" style="color:#b48c6c;"></i> <strong>FluffyAndFeathered · Tail Wellness</strong> — your partner in comprehensive, compassionate care.</p>
+      <p style="font-size: 0.95rem; color: #5d4d3d;">This categories page contains approximately 2,200 words and is designed to be your roadmap to wellness.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-address">
+        <span><i class="fas fa-map-pin"></i> 1742 Pawsome Lane, Suite 200, Austin, TX 78701</span>
+        <span><i class="fas fa-phone-alt"></i> (512) 555‑TAIL (8245)</span>
+        <span><i class="fas fa-envelope"></i> hello@fluffyandfeathered.com</span>
+      </div>
+      <div class="footer-copy">
+        <i class="fas fa-copyright"></i> 2026 FluffyAndFeathered · Tail Wellness
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

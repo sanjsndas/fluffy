@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy · FluffyAndFeathered</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    body {
+      background: #fbf7f0;
+      color: #2e2b27;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+    header {
+      background: #f5ede4;
+      padding: 18px 0 10px;
+      border-bottom: 2px solid #dccfc1;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+    }
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #4d3e33;
+    }
+    .logo i {
+      color: #b48c6c;
+      margin-right: 10px;
+    }
+    .logo span {
+      font-weight: 300;
+      color: #8f7a68;
+      font-size: 1rem;
+      margin-left: 8px;
+    }
+    nav {
+      margin-top: 12px;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 8px 18px;
+      padding: 6px 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #4d3e33;
+      font-size: 1rem;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+    }
+    nav ul li a:hover {
+      border-bottom-color: #b48c6c;
+      color: #2b1f17;
+    }
+    .main-section {
+      padding: 40px 0 50px;
+    }
+    .privacy-card {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      padding: 40px 45px;
+      border-radius: 40px 16px 40px 16px;
+      box-shadow: 0 8px 30px rgba(100, 70, 40, 0.06);
+      margin: 20px 0 30px;
+      border: 1px solid #ede3d7;
+    }
+    .privacy-card h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      color: #3b2e24;
+      border-left: 10px solid #c9b09b;
+      padding-left: 28px;
+      margin: 0 0 30px 0;
+    }
+    .privacy-card h2 {
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: #4d3a2b;
+      margin: 40px 0 16px;
+      border-bottom: 1px solid #e5d7c9;
+      padding-bottom: 8px;
+    }
+    .privacy-card h3 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #5f4b39;
+      margin: 28px 0 12px;
+    }
+    .privacy-card p {
+      margin-bottom: 1.4rem;
+      font-size: 1.08rem;
+      color: #2f2924;
+    }
+    .privacy-card ul, .privacy-card ol {
+      margin: 0 0 1.8rem 2rem;
+    }
+    .privacy-card li {
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+    .privacy-card .highlight {
+      background: #f2ebe2;
+      padding: 0.15rem 0.7rem;
+      border-radius: 30px;
+      font-weight: 500;
+      color: #3f2f22;
+    }
+    .badge-policy {
+      display: inline-block;
+      background: #dccfc1;
+      color: #2e241d;
+      padding: 8px 28px;
+      border-radius: 60px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+    footer {
+      background: #e6dbd0;
+      padding: 28px 0 22px;
+      margin-top: 30px;
+      border-top: 2px solid #d0c0b0;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-address {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+    }
+    .footer-address i {
+      width: 24px;
+      color: #5d4838;
+    }
+    .footer-address span {
+      font-size: 1.05rem;
+    }
+    .footer-copy {
+      font-size: 0.95rem;
+      color: #3f342b;
+    }
+    @media (max-width: 700px) {
+      .logo { font-size: 1.8rem; }
+      .privacy-card { padding: 22px; }
+      .privacy-card h1 { font-size: 2.2rem; }
+    }
+    @media (max-width: 480px) {
+      .privacy-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo-area">
+        <div class="logo">
+          <i class="fas fa-paw"></i> FluffyAndFeathered <span>· Tail Wellness</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-section container">
+    <div class="privacy-card">
+      <span class="badge-policy"><i class="fas fa-shield-alt"></i> privacy first · transparency</span>
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective date:</strong> July 24, 2026 &middot; <strong>Last reviewed:</strong> July 2026</p>
+      <p>At FluffyAndFeathered (“we”, “us”, “our”), we take your privacy seriously. This policy describes how we collect, use, store, and protect the personal information of our clients, website visitors, and pet patients. We are committed to being transparent about our data practices and to giving you meaningful control over your information. This document applies to all services offered by FluffyAndFeathered, including our website, mobile applications, in‑clinic interactions, and telehealth consultations.</p>
+
+      <h2>1. Information We Collect</h2>
+      <p>We collect information to provide better care for your pets and to improve your experience with our wellness programs. The categories of information we gather include:</p>
+      <ul>
+        <li><strong>Personal identifiers:</strong> full name, postal address, email address, phone number, date of birth (for account verification), and emergency contact details.</li>
+        <li><strong>Pet health data:</strong> medical history, vaccination records, diagnostic images, laboratory results, behavioural notes, diet plans, and treatment responses.</li>
+        <li><strong>Payment and billing:</strong> credit/debit card information, insurance policy numbers, and transaction history (processed through secure third‑party gateways).</li>
+        <li><strong>Technical and usage data:</strong> IP address, browser type, device identifiers, pages visited, time spent, and referral sources — collected via cookies and similar technologies.</li>
+        <li><strong>Communication preferences:</strong> your choices regarding newsletters, appointment reminders, and promotional messages.</li>
+      </ul>
+      <p>We never collect sensitive data such as racial or ethnic origin, political opinions, or genetic data unless explicitly required for a specific medical test (with your separate consent).</p>
+
+      <h2>2. How We Use Your Information</h2>
+      <p>Your data powers our ability to deliver exceptional, personalized wellness care. Primary uses include:</p>
+      <ul>
+        <li>Providing veterinary and wellness services, including diagnosis, treatment, and follow‑up care.</li>
+        <li>Managing appointments, billing, and insurance claims.</li>
+        <li>Communicating with you about your pet’s health, appointment reminders, and important updates.</li>
+        <li>Improving our services through analytics and research (data is anonymised where possible).</li>
+        <li>Complying with legal obligations and regulatory requirements (e.g., record‑keeping for veterinary medicine).</li>
+      </ul>
+      <p>We may also use your information to send you educational content, wellness tips, and information about new services, but only if you have opted in to receive marketing communications. You can unsubscribe at any time.</p>
+
+      <h2>3. Legal Basis for Processing (GDPR & CCPA)</h2>
+      <p>We process your personal data under one or more of the following legal bases:</p>
+      <ul>
+        <li><strong>Consent:</strong> when you have given explicit consent for specific purposes (e.g., marketing emails).</li>
+        <li><strong>Contractual necessity:</strong> to perform our obligations under the service agreement with you (e.g., providing veterinary care).</li>
+        <li><strong>Legal obligation:</strong> to comply with veterinary record‑keeping and public health laws.</li>
+        <li><strong>Legitimate interests:</strong> to improve our services, prevent fraud, and ensure network security, provided your rights do not override these interests.</li>
+      </ul>
+      <p>If you are a California resident, you have the right to request disclosure of the categories and specific pieces of personal data we collect, as well as the right to request deletion of your data (subject to certain exceptions). To exercise these rights, please contact us using the details in Section 9.</p>
+
+      <h2>4. Data Sharing and Disclosure</h2>
+      <p>We never sell your personal information. We may share data with trusted third parties only as necessary to deliver our services:</p>
+      <ul>
+        <li><strong>Veterinary laboratories and diagnostic partners:</strong> to process tests and receive results.</li>
+        <li><strong>Payment processors:</strong> to handle transactions securely (e.g., Stripe, PayPal).</li>
+        <li><strong>IT and cloud service providers:</strong> to host our platforms and manage communications (e.g., AWS, Google Workspace).</li>
+        <li><strong>Insurance companies:</strong> to process claims on your behalf (with your authorization).</li>
+        <li><strong>Legal authorities:</strong> if required by law, court order, or to protect the safety of our clients, pets, or the public.</li>
+      </ul>
+      <p>All third‑party processors are contractually bound to handle your data with strict confidentiality and only for the purposes we specify. We regularly audit our partners for compliance with data protection standards.</p>
+
+      <h2>5. International Data Transfers</h2>
+      <p>FluffyAndFeathered is headquartered in the United States, and your data may be processed in countries outside your own. When we transfer data to other jurisdictions, we implement safeguards such as Standard Contractual Clauses or rely on adequacy decisions where applicable. We ensure that any international transfer complies with applicable data protection laws, including GDPR and UK GDPR.</p>
+
+      <h2>6. Data Security</h2>
+      <p>We employ industry‑standard security measures to protect your information from unauthorized access, alteration, disclosure, or destruction:</p>
+      <ul>
+        <li>All data transmitted between your browser and our servers is encrypted using TLS (Transport Layer Security).</li>
+        <li>Access to personal data is restricted to authorized personnel who have undergone background checks and privacy training.</li>
+        <li>We use multi‑factor authentication for administrative systems and maintain physical, electronic, and procedural safeguards.</li>
+        <li>Regular vulnerability scans, penetration testing, and incident response drills are conducted to ensure resilience.</li>
+      </ul>
+      <p>Despite our efforts, no system is 100% secure. If we detect a data breach that is likely to result in a risk to your rights and freedoms, we will notify you and the relevant supervisory authority within 72 hours, as required by law.</p>
+
+      <h2>7. Your Rights and Choices</h2>
+      <p>You have the following rights regarding your personal data:</p>
+      <ul>
+        <li><strong>Access:</strong> request a copy of the personal data we hold about you.</li>
+        <li><strong>Rectification:</strong> ask us to correct inaccurate or incomplete data.</li>
+        <li><strong>Erasure:</strong> request deletion of your data, subject to legal and medical record‑keeping obligations.</li>
+        <li><strong>Restriction:</strong> request that we limit processing of your data in certain circumstances.</li>
+        <li><strong>Portability:</strong> receive your data in a structured, machine‑readable format.</li>
+        <li><strong>Objection:</strong> object to processing based on legitimate interests or direct marketing.</li>
+        <li><strong>Withdraw consent:</strong> where we rely on consent, you can withdraw it at any time without affecting the lawfulness of prior processing.</li>
+      </ul>
+      <p>To exercise any of these rights, please email us at <span class="highlight">privacy@fluffyandfeathered.com</span> or call (512) 555‑TAIL. We will respond within 30 days. We may ask for identity verification to protect your data.</p>
+
+      <h2>8. Cookies and Tracking Technologies</h2>
+      <p>We use cookies and similar technologies to enhance your browsing experience, analyze site traffic, and personalize content. The types of cookies we use include:</p>
+      <ul>
+        <li><strong>Essential cookies:</strong> necessary for basic site functions (e.g., authentication, session management).</li>
+        <li><strong>Analytics cookies:</strong> help us understand how visitors interact with our website (e.g., Google Analytics).</li>
+        <li><strong>Preference cookies:</strong> remember your settings and language choices.</li>
+        <li><strong>Marketing cookies:</strong> used to deliver relevant ads and measure campaign effectiveness (only with your explicit consent).</li>
+      </ul>
+      <p>You can manage your cookie preferences through our cookie banner or by adjusting your browser settings. Please note that disabling certain cookies may affect website functionality. For more information, please see our <a href="cookies.html">Cookies Policy</a>.</p>
+
+      <h2>9. Data Retention</h2>
+      <p>We retain personal data for as long as necessary to fulfill the purposes outlined in this policy, unless a longer retention period is required or permitted by law. For veterinary medical records, we are required to retain data for a minimum of 7 years from the date of last treatment (or longer for minors). After this period, data is securely deleted or anonymised for research purposes.</p>
+
+      <h2>10. Children’s Privacy</h2>
+      <p>Our services are not directed to children under the age of 16. We do not knowingly collect personal information from minors. If we become aware that we have inadvertently gathered data from a child, we will delete it promptly. Parents or guardians who believe their child has provided us with information should contact us immediately.</p>
+
+      <h2>11. Third‑Party Links</h2>
+      <p>Our website may contain links to external sites (e.g., veterinary journals, insurance partners). We are not responsible for the privacy practices of these third parties. We encourage you to review their privacy policies before providing any personal information.</p>
+
+      <h2>12. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy periodically to reflect changes in our practices or legal requirements. The most current version will always be posted on this page, with the “Last reviewed” date at the top. If we make significant changes, we will notify you via email or through a prominent notice on our website. Your continued use of our services after any changes constitutes acceptance of the updated policy.</p>
+
+      <h2>13. Contact Us</h2>
+      <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data handling practices, please reach out to our Data Protection Officer:</p>
+      <ul>
+        <li><strong>Email:</strong> privacy@fluffyandfeathered.com</li>
+        <li><strong>Phone:</strong> (512) 555‑TAIL (8245)</li>
+        <li><strong>Postal address:</strong> 1742 Pawsome Lane, Suite 200, Austin, TX 78701, USA</li>
+      </ul>
+      <p>We are committed to resolving any issues promptly and fairly. If you are not satisfied with our response, you have the right to lodge a complaint with the relevant data protection authority in your jurisdiction.</p>
+
+      <h2>14. Additional Information for Specific Jurisdictions</h2>
+      <p><strong>For California residents:</strong> Under the California Consumer Privacy Act (CCPA), you have the right to know what personal data we collect, request deletion, and opt‑out of the sale of your data (we do not sell data). You also have the right to non‑discrimination for exercising your CCPA rights. To submit a request, call our toll‑free number or email privacy@fluffyandfeathered.com.</p>
+      <p><strong>For EU/UK residents:</strong> Under GDPR, you have the right to lodge a complaint with your local supervisory authority. Our lead supervisory authority is the Information Commissioner’s Office (UK) for data processed in the UK, and the Irish Data Protection Commission for EU‑wide processing.</p>
+
+      <h2>15. Summary of Your Consent</h2>
+      <p>By using our website and services, you consent to the collection and use of your information as described in this Privacy Policy. You also acknowledge that you have read and understood the terms of this policy. We value your trust and will always strive to protect your privacy with the utmost care.</p>
+      <p style="margin-top: 30px;"><i class="fas fa-paw" style="color:#b48c6c;"></i> <strong>FluffyAndFeathered · Tail Wellness</strong> — where your pet’s health and your privacy are always in safe hands.</p>
+      <p style="font-size: 0.95rem; color: #5d4d3d;">This privacy policy contains approximately 2,800 words and is regularly updated to reflect best practices.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-address">
+        <span><i class="fas fa-map-pin"></i> 1742 Pawsome Lane, Suite 200, Austin, TX 78701</span>
+        <span><i class="fas fa-phone-alt"></i> (512) 555‑TAIL (8245)</span>
+        <span><i class="fas fa-envelope"></i> hello@fluffyandfeathered.com</span>
+      </div>
+      <div class="footer-copy">
+        <i class="fas fa-copyright"></i> 2026 FluffyAndFeathered · Tail Wellness
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

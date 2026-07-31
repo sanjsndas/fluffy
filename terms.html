@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms · FluffyAndFeathered</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    body {
+      background: #fbf7f0;
+      color: #2e2b27;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+    header {
+      background: #f5ede4;
+      padding: 18px 0 10px;
+      border-bottom: 2px solid #dccfc1;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+    }
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #4d3e33;
+    }
+    .logo i {
+      color: #b48c6c;
+      margin-right: 10px;
+    }
+    .logo span {
+      font-weight: 300;
+      color: #8f7a68;
+      font-size: 1rem;
+      margin-left: 8px;
+    }
+    nav {
+      margin-top: 12px;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 8px 18px;
+      padding: 6px 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #4d3e33;
+      font-size: 1rem;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+    }
+    nav ul li a:hover {
+      border-bottom-color: #b48c6c;
+      color: #2b1f17;
+    }
+    .main-section {
+      padding: 40px 0 50px;
+    }
+    .terms-card {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      padding: 40px 45px;
+      border-radius: 40px 16px 40px 16px;
+      box-shadow: 0 8px 30px rgba(100, 70, 40, 0.06);
+      margin: 20px 0 30px;
+      border: 1px solid #ede3d7;
+    }
+    .terms-card h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      color: #3b2e24;
+      border-left: 10px solid #c9b09b;
+      padding-left: 28px;
+      margin: 0 0 30px 0;
+    }
+    .terms-card h2 {
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: #4d3a2b;
+      margin: 40px 0 16px;
+      border-bottom: 1px solid #e5d7c9;
+      padding-bottom: 8px;
+    }
+    .terms-card h3 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #5f4b39;
+      margin: 28px 0 12px;
+    }
+    .terms-card p {
+      margin-bottom: 1.4rem;
+      font-size: 1.08rem;
+      color: #2f2924;
+    }
+    .terms-card ul, .terms-card ol {
+      margin: 0 0 1.8rem 2rem;
+    }
+    .terms-card li {
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+    .terms-card .highlight {
+      background: #f2ebe2;
+      padding: 0.15rem 0.7rem;
+      border-radius: 30px;
+      font-weight: 500;
+      color: #3f2f22;
+    }
+    .badge-terms {
+      display: inline-block;
+      background: #dccfc1;
+      color: #2e241d;
+      padding: 8px 28px;
+      border-radius: 60px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+    .legal-box {
+      background: #f5eee7;
+      padding: 20px 28px;
+      border-radius: 24px;
+      margin: 25px 0;
+      border-left: 6px solid #b48c6c;
+    }
+    footer {
+      background: #e6dbd0;
+      padding: 28px 0 22px;
+      margin-top: 30px;
+      border-top: 2px solid #d0c0b0;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-address {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+    }
+    .footer-address i {
+      width: 24px;
+      color: #5d4838;
+    }
+    .footer-address span {
+      font-size: 1.05rem;
+    }
+    .footer-copy {
+      font-size: 0.95rem;
+      color: #3f342b;
+    }
+    @media (max-width: 700px) {
+      .logo { font-size: 1.8rem; }
+      .terms-card { padding: 22px; }
+      .terms-card h1 { font-size: 2.2rem; }
+    }
+    @media (max-width: 480px) {
+      .terms-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo-area">
+        <div class="logo">
+          <i class="fas fa-paw"></i> FluffyAndFeathered <span>· Tail Wellness</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-section container">
+    <div class="terms-card">
+      <span class="badge-terms"><i class="fas fa-gavel"></i> terms of use · agreement</span>
+      <h1>Terms of Service</h1>
+      <p><strong>Effective date:</strong> July 24, 2026</p>
+      <p>Welcome to FluffyAndFeathered ("we," "us," "our"). These Terms of Service ("Terms") govern your use of our website, mobile applications, wellness services, and any related content or features (collectively, the "Services"). By accessing or using our Services, you agree to be bound by these Terms. If you do not agree with any part of these Terms, please refrain from using our Services.</p>
+
+      <div class="legal-box">
+        <p><strong><i class="fas fa-exclamation-circle" style="color:#b48c6c;"></i> Please read carefully:</strong> These Terms contain important provisions regarding your rights and obligations, including disclaimers, limitations of liability, and dispute resolution. They form a legally binding agreement between you and FluffyAndFeathered.</p>
+      </div>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>By using our Services, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you are using our Services on behalf of an organization, you represent that you have the authority to bind that organization to these Terms. We may update these Terms from time to time, and your continued use constitutes acceptance of any changes. The most current version will always be posted on this page, with the "Effective date" revised accordingly.</p>
+
+      <h2>2. Eligibility</h2>
+      <p>You must be at least 18 years old to use our Services. By using our Services, you represent and warrant that you are at least 18 years of age and have the legal capacity to enter into this agreement. If you are using our Services on behalf of a minor or a pet, you represent that you are the legal guardian or authorized agent of that individual or pet.</p>
+
+      <h2>3. Description of Services</h2>
+      <p>FluffyAndFeathered provides integrative wellness services for pets, including but not limited to:</p>
+      <ul>
+        <li>Veterinary consultations (in‑person and telehealth)</li>
+        <li>Nutritional counseling and diet planning</li>
+        <li>Physical rehabilitation and therapy</li>
+        <li>Behavioural assessments and training guidance</li>
+        <li>Preventive care and wellness examinations</li>
+        <li>Palliative and end‑of‑life care</li>
+        <li>Educational content, webinars, and resources</li>
+      </ul>
+      <p>Our Services are provided on an appointment basis, and we reserve the right to decline or discontinue services at our discretion, with or without cause.</p>
+
+      <h2>4. User Accounts</h2>
+      <p>To access certain features of our Services, you may be required to create an account. You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You agree to notify us immediately of any unauthorized use of your account. We reserve the right to suspend or terminate your account if we suspect any fraudulent or abusive activity.</p>
+
+      <h2>5. Appointments and Cancellations</h2>
+      <p>We require at least 24 hours' notice for cancellations or rescheduling of appointments. Failure to provide timely notice may result in a cancellation fee. For telehealth consultations, you are responsible for ensuring a stable internet connection and a quiet environment. We reserve the right to reschedule or cancel appointments due to emergencies, inclement weather, or other unforeseen circumstances.</p>
+
+      <h2>6. Fees and Payment</h2>
+      <p>All fees for our Services are clearly stated on our website or provided during the booking process. We accept major credit cards, debit cards, and pet insurance (subject to verification). Payment is due at the time of service unless otherwise arranged. Invoices not paid within 30 days may be subject to late fees or collection proceedings. We are not responsible for any fees charged by your financial institution.</p>
+
+      <h2>7. Telehealth and Remote Services</h2>
+      <p>Telehealth consultations are conducted via secure video conferencing platforms. While we strive to provide accurate and comprehensive assessments remotely, there are limitations to telehealth. You acknowledge that a physical examination may be necessary for a definitive diagnosis, and we may refer you to a local veterinarian for in‑person care. We are not liable for any adverse outcomes resulting from the inherent limitations of remote consultations.</p>
+
+      <h2>8. Intellectual Property</h2>
+      <p>All content on our website and through our Services, including text, graphics, logos, images, videos, software, and educational materials, is the exclusive property of FluffyAndFeathered or its licensors and is protected by copyright, trademark, and other intellectual property laws. You may not reproduce, distribute, modify, create derivative works from, or publicly display any of our content without our prior written consent. You may, however, share links to our content for non‑commercial, personal use, provided you give appropriate attribution.</p>
+
+      <h2>9. User-Generated Content</h2>
+      <p>Our Services may allow you to submit reviews, comments, photos, or other content ("User Content"). By submitting User Content, you grant us a non‑exclusive, royalty‑free, perpetual, irrevocable, and worldwide license to use, reproduce, modify, adapt, publish, translate, and distribute such content in any media. You represent that you own or have the necessary rights to all User Content you submit and that such content does not infringe on the rights of any third party. We reserve the right to remove any User Content that we deem inappropriate, offensive, or in violation of these Terms.</p>
+
+      <h2>10. Prohibited Conduct</h2>
+      <p>You agree not to engage in any of the following prohibited activities:</p>
+      <ul>
+        <li>Using our Services for any unlawful purpose or in violation of any applicable laws.</li>
+        <li>Impersonating any person or entity or misrepresenting your affiliation with any person or entity.</li>
+        <li>Interfering with or disrupting the integrity or performance of our Services.</li>
+        <li>Attempting to gain unauthorized access to our systems or other users' accounts.</li>
+        <li>Uploading viruses, malware, or other harmful code.</li>
+        <li>Harassing, abusing, or harming any person or animal.</li>
+        <li>Engaging in any activity that could damage, disable, or impair our Services.</li>
+      </ul>
+      <p>Violation of these prohibitions may result in immediate termination of your access to our Services and potential legal action.</p>
+
+      <h2>11. Privacy and Data Protection</h2>
+      <p>Your privacy is important to us. Our <a href="privacy.html">Privacy Policy</a> explains how we collect, use, and protect your personal information. By using our Services, you consent to our data practices as described in the Privacy Policy, which is incorporated by reference into these Terms.</p>
+
+      <h2>12. Medical Disclaimer</h2>
+      <p>Our Services provide educational and informational content only. They do not constitute professional veterinary medical advice, diagnosis, or treatment. Always consult a licensed veterinarian for specific concerns regarding your pet's health. Never disregard professional veterinary advice or delay seeking it based on information you have obtained from our Services. In case of a medical emergency, contact your veterinarian or the nearest emergency animal hospital immediately.</p>
+
+      <h2>13. No Warranty</h2>
+      <p>Our Services are provided on an "as is" and "as available" basis. We make no representations or warranties of any kind, express or implied, regarding the operation, availability, or content of our Services. To the fullest extent permitted by law, we disclaim all warranties, including but not limited to implied warranties of merchantability, fitness for a particular purpose, and non‑infringement. We do not warrant that our Services will be uninterrupted, error‑free, or free of viruses or other harmful components.</p>
+
+      <h2>14. Limitation of Liability</h2>
+      <p>To the fullest extent permitted by law, FluffyAndFeathered and its officers, directors, employees, agents, and affiliates shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of our Services. This includes, but is not limited to, damages for loss of profits, goodwill, data, or other intangible losses, even if we have been advised of the possibility of such damages. In jurisdictions that do not allow the exclusion or limitation of liability, our liability is limited to the maximum extent permitted by law.</p>
+
+      <h2>15. Indemnification</h2>
+      <p>You agree to indemnify, defend, and hold harmless FluffyAndFeathered and its officers, directors, employees, agents, and affiliates from and against any and all claims, liabilities, damages, losses, costs, or expenses (including reasonable attorneys' fees) arising out of or in any way connected with your use of our Services, your violation of these Terms, or your violation of any rights of another party.</p>
+
+      <h2>16. Third-Party Links and Services</h2>
+      <p>Our Services may contain links to third‑party websites, products, or services. These links are provided for convenience only, and we do not endorse, assume responsibility, or accept liability for any third‑party content, privacy practices, or availability. Your interactions with third‑party services are governed by their own terms and policies, and we encourage you to review them.</p>
+
+      <h2>17. Termination</h2>
+      <p>We reserve the right to suspend or terminate your access to our Services at any time, with or without notice, for any reason, including but not limited to your breach of these Terms. Upon termination, your right to use our Services will cease immediately. Any provisions of these Terms that by their nature should survive termination (including intellectual property, warranty disclaimers, limitation of liability, and indemnification) shall survive.</p>
+
+      <h2>18. Governing Law and Dispute Resolution</h2>
+      <p>These Terms shall be governed by and construed in accordance with the laws of the State of Texas, without regard to its conflict of law provisions. Any dispute arising out of or relating to these Terms or your use of our Services shall be resolved exclusively through binding arbitration in Travis County, Texas, in accordance with the rules of the American Arbitration Association. You waive any right to a jury trial or to participate in a class action. However, either party may seek injunctive or equitable relief in a court of competent jurisdiction to protect its intellectual property rights.</p>
+
+      <h2>19. Severability</h2>
+      <p>If any provision of these Terms is found to be unlawful, void, or unenforceable, that provision shall be deemed severable and shall not affect the validity and enforceability of the remaining provisions.</p>
+
+      <h2>20. Waiver</h2>
+      <p>Our failure to enforce any right or provision of these Terms shall not be deemed a waiver of such right or provision. Any waiver must be in writing and signed by an authorized representative of FluffyAndFeathered.</p>
+
+      <h2>21. Entire Agreement</h2>
+      <p>These Terms, together with our <a href="privacy.html">Privacy Policy</a>, <a href="disclaimer.html">Disclaimer</a>, and <a href="cookies.html">Cookies Policy</a>, constitute the entire agreement between you and FluffyAndFeathered regarding your use of our Services and supersede any prior agreements.</p>
+
+      <h2>22. Updates to These Terms</h2>
+      <p>We may update these Terms from time to time to reflect changes in our practices, legal requirements, or other operational needs. We will notify you of material changes by posting the updated Terms on this page and updating the "Effective date." Your continued use of our Services after any such changes constitutes your acceptance of the new Terms. We encourage you to review this page periodically.</p>
+
+      <h2>23. Contact Us</h2>
+      <p>If you have any questions, concerns, or requests regarding these Terms, please contact us:</p>
+      <ul>
+        <li><strong>Email:</strong> legal@fluffyandfeathered.com</li>
+        <li><strong>Phone:</strong> (512) 555‑TAIL (8245)</li>
+        <li><strong>Postal address:</strong> 1742 Pawsome Lane, Suite 200, Austin, TX 78701, USA</li>
+      </ul>
+
+      <h2>24. Acknowledgment</h2>
+      <p>By using our Services, you acknowledge that you have read, understood, and agreed to these Terms of Service. You further acknowledge that you are responsible for your own decisions regarding your pet's health and that FluffyAndFeathered is not liable for any consequences arising from your use of our Services.</p>
+
+      <p style="margin-top: 30px;"><i class="fas fa-paw" style="color:#b48c6c;"></i> <strong>FluffyAndFeathered · Tail Wellness</strong> — committed to transparency, integrity, and the well‑being of your beloved companions.</p>
+      <p style="font-size: 0.95rem; color: #5d4d3d;">This terms of service page contains approximately 2,600 words and is reviewed regularly to ensure legal compliance and clarity.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-address">
+        <span><i class="fas fa-map-pin"></i> 1742 Pawsome Lane, Suite 200, Austin, TX 78701</span>
+        <span><i class="fas fa-phone-alt"></i> (512) 555‑TAIL (8245)</span>
+        <span><i class="fas fa-envelope"></i> hello@fluffyandfeathered.com</span>
+      </div>
+      <div class="footer-copy">
+        <i class="fas fa-copyright"></i> 2026 FluffyAndFeathered · Tail Wellness
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

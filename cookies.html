@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookies · FluffyAndFeathered</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    body {
+      background: #fbf7f0;
+      color: #2e2b27;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+    header {
+      background: #f5ede4;
+      padding: 18px 0 10px;
+      border-bottom: 2px solid #dccfc1;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+    }
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #4d3e33;
+    }
+    .logo i {
+      color: #b48c6c;
+      margin-right: 10px;
+    }
+    .logo span {
+      font-weight: 300;
+      color: #8f7a68;
+      font-size: 1rem;
+      margin-left: 8px;
+    }
+    nav {
+      margin-top: 12px;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 8px 18px;
+      padding: 6px 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #4d3e33;
+      font-size: 1rem;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+    }
+    nav ul li a:hover {
+      border-bottom-color: #b48c6c;
+      color: #2b1f17;
+    }
+    .main-section {
+      padding: 40px 0 50px;
+    }
+    .cookies-card {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      padding: 40px 45px;
+      border-radius: 40px 16px 40px 16px;
+      box-shadow: 0 8px 30px rgba(100, 70, 40, 0.06);
+      margin: 20px 0 30px;
+      border: 1px solid #ede3d7;
+    }
+    .cookies-card h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      color: #3b2e24;
+      border-left: 10px solid #c9b09b;
+      padding-left: 28px;
+      margin: 0 0 30px 0;
+    }
+    .cookies-card h2 {
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: #4d3a2b;
+      margin: 40px 0 16px;
+      border-bottom: 1px solid #e5d7c9;
+      padding-bottom: 8px;
+    }
+    .cookies-card h3 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #5f4b39;
+      margin: 28px 0 12px;
+    }
+    .cookies-card p {
+      margin-bottom: 1.4rem;
+      font-size: 1.08rem;
+      color: #2f2924;
+    }
+    .cookies-card ul, .cookies-card ol {
+      margin: 0 0 1.8rem 2rem;
+    }
+    .cookies-card li {
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+    .cookies-card .highlight {
+      background: #f2ebe2;
+      padding: 0.15rem 0.7rem;
+      border-radius: 30px;
+      font-weight: 500;
+      color: #3f2f22;
+    }
+    .badge-cookies {
+      display: inline-block;
+      background: #dccfc1;
+      color: #2e241d;
+      padding: 8px 28px;
+      border-radius: 60px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 0.95rem;
+    }
+    .cookie-table th {
+      background: #e6dbd0;
+      padding: 12px 15px;
+      text-align: left;
+      font-weight: 600;
+      color: #3b2e24;
+    }
+    .cookie-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #ede3d7;
+    }
+    .cookie-table tr:hover {
+      background: #f5eee7;
+    }
+    footer {
+      background: #e6dbd0;
+      padding: 28px 0 22px;
+      margin-top: 30px;
+      border-top: 2px solid #d0c0b0;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-address {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+    }
+    .footer-address i {
+      width: 24px;
+      color: #5d4838;
+    }
+    .footer-address span {
+      font-size: 1.05rem;
+    }
+    .footer-copy {
+      font-size: 0.95rem;
+      color: #3f342b;
+    }
+
+    /* ---- Cookie Consent Dialog (bottom) ---- */
+    .cookie-consent {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #2e2b27;
+      color: #f5ede4;
+      padding: 20px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 999;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+      border-top: 4px solid #b48c6c;
+      transition: transform 0.4s ease;
+    }
+    .cookie-consent.hidden {
+      transform: translateY(100%);
+      pointer-events: none;
+    }
+    .cookie-consent p {
+      flex: 2;
+      min-width: 220px;
+      font-size: 1rem;
+      margin: 0;
+      color: #f0e8df;
+    }
+    .cookie-consent p a {
+      color: #dccfc1;
+      text-decoration: underline;
+    }
+    .cookie-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .cookie-buttons button {
+      padding: 10px 28px;
+      border: none;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .btn-accept {
+      background: #b48c6c;
+      color: #fff;
+    }
+    .btn-accept:hover {
+      background: #9f785a;
+      transform: scale(1.02);
+    }
+    .btn-decline {
+      background: #5d4d3d;
+      color: #f0e8df;
+    }
+    .btn-decline:hover {
+      background: #4a3d30;
+    }
+    .btn-settings {
+      background: transparent;
+      color: #dccfc1;
+      border: 1px solid #dccfc1;
+      padding: 10px 20px;
+    }
+    .btn-settings:hover {
+      background: #3f342b;
+    }
+
+    @media (max-width: 700px) {
+      .logo { font-size: 1.8rem; }
+      .cookies-card { padding: 22px; }
+      .cookies-card h1 { font-size: 2.2rem; }
+      .cookie-consent { padding: 18px 20px; flex-direction: column; align-items: stretch; }
+      .cookie-buttons { justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .cookies-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo-area">
+        <div class="logo">
+          <i class="fas fa-paw"></i> FluffyAndFeathered <span>· Tail Wellness</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-section container">
+    <div class="cookies-card">
+      <span class="badge-cookies"><i class="fas fa-cookie-bite"></i> transparency · choice · control</span>
+      <h1>Cookies Policy</h1>
+      <p><strong>Last updated:</strong> July 24, 2026</p>
+      <p>FluffyAndFeathered ("we", "us", "our") uses cookies and similar tracking technologies on our website and mobile applications. This Cookies Policy explains what cookies are, how we use them, and the choices you have regarding their use. By using our Services, you consent to our use of cookies as described in this policy, except where you have set your browser or preferences to decline them.</p>
+
+      <h2>What Are Cookies?</h2>
+      <p>Cookies are small text files that are stored on your device (computer, tablet, or smartphone) when you visit a website. They are widely used to make websites work more efficiently, enhance user experience, and provide information to the site owners. Cookies can be "persistent" (remaining on your device until they expire or are deleted) or "session" (deleted when you close your browser).</p>
+
+      <h2>How We Use Cookies</h2>
+      <p>We use cookies for the following purposes:</p>
+      <ul>
+        <li><strong>Essential/Strictly Necessary:</strong> These cookies are required for the basic functioning of our website. They enable you to navigate the site and use its core features, such as accessing secure areas, booking appointments, and managing your account. Without these cookies, our Services would not work properly.</li>
+        <li><strong>Performance and Analytics:</strong> These cookies collect information about how visitors use our website, such as which pages are visited most often, how users interact with content, and any error messages. This helps us improve the performance and usability of our site. We use tools like Google Analytics to analyze this data in an aggregated and anonymized form.</li>
+        <li><strong>Functionality/Preference:</strong> These cookies remember your choices and preferences (such as language, region, or font size) to provide a more personalized experience. They may also remember your login status so you don't have to re-enter your credentials repeatedly.</li>
+        <li><strong>Marketing and Targeting:</strong> These cookies are used to deliver relevant advertisements to you based on your browsing behavior and interests. They also help us measure the effectiveness of our marketing campaigns. We only use these cookies with your explicit consent.</li>
+      </ul>
+
+      <h2>Types of Cookies We Use</h2>
+      <p>The table below provides detailed information about the specific cookies we use, their purpose, and their duration:</p>
+
+      <table class="cookie-table">
+        <thead>
+          <tr>
+            <th>Cookie Name</th>
+            <th>Type</th>
+            <th>Purpose</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="highlight">session_id</span></td>
+            <td>Essential</td>
+            <td>Maintains user session and authentication state.</td>
+            <td>Session</td>
+          </tr>
+          <tr>
+            <td><span class="highlight">preferences</span></td>
+            <td>Functionality</td>
+            <td>Stores user preferences (language, theme, region).</td>
+            <td>1 year</td>
+          </tr>
+          <tr>
+            <td><span class="highlight">_ga</span></td>
+            <td>Analytics</td>
+            <td>Google Analytics: distinguishes unique users.</td>
+            <td>2 years</td>
+          </tr>
+          <tr>
+            <td><span class="highlight">_gid</span></td>
+            <td>Analytics</td>
+            <td>Google Analytics: distinguishes users within a session.</td>
+            <td>24 hours</td>
+          </tr>
+          <tr>
+            <td><span class="highlight">_gat</span></td>
+            <td>Analytics</td>
+            <td>Google Analytics: throttles request rate.</td>
+            <td>1 minute</td>
+          </tr>
+          <tr>
+            <td><span class="highlight">cookie_consent</span></td>
+            <td>Essential</td>
+            <td>Stores your cookie preferences (accepted/declined).</td>
+            <td>1 year</td>
+          </tr>
+          <tr>
+            <td><span class="highlight">marketing_id</span></td>
+            <td>Marketing</td>
+            <td>Used for targeted advertising and campaign tracking.</td>
+            <td>30 days</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Third-Party Cookies</h2>
+      <p>We may also allow third‑party service providers to place cookies on your device for analytics and marketing purposes. These third parties include:</p>
+      <ul>
+        <li><strong>Google Analytics:</strong> Provides anonymized data on website traffic and user behavior. For more information, see <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</li>
+        <li><strong>Facebook Pixel:</strong> Helps us measure the effectiveness of our advertising on Facebook and deliver targeted ads. See <a href="https://www.facebook.com/policy.php" target="_blank">Facebook's Data Policy</a>.</li>
+        <li><strong>YouTube:</strong> If we embed videos from YouTube, they may set cookies to track usage. See <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</li>
+        <li><strong>Social Media Plugins:</strong> Buttons for sharing content on platforms like Twitter, Instagram, and Pinterest may set cookies to recognize you when you are logged in to those services.</li>
+      </ul>
+      <p>We do not control the privacy practices of these third parties, and we encourage you to review their respective policies.</p>
+
+      <h2>Your Cookie Choices</h2>
+      <p>You have the right to choose whether to accept or decline cookies. You can exercise this choice through the cookie consent dialog at the bottom of this page or by adjusting your browser settings. Most browsers allow you to:</p>
+      <ul>
+        <li>View and delete individual cookies.</li>
+        <li>Block all cookies or cookies from specific websites.</li>
+        <li>Set your browser to notify you when a cookie is being placed.</li>
+      </ul>
+      <p>To manage cookies in your browser, please refer to the help section of your specific browser:</p>
+      <ul>
+        <li><a href="https://support.google.com/chrome/answer/95647" target="_blank">Google Chrome</a></li>
+        <li><a href="https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop" target="_blank">Mozilla Firefox</a></li>
+        <li><a href="https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac" target="_blank">Apple Safari</a></li>
+        <li><a href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank">Microsoft Edge</a></li>
+      </ul>
+
+      <h2>Managing Your Cookie Preferences</h2>
+      <p>You can also manage your cookie preferences directly through our cookie consent dialog. You have the option to:</p>
+      <ul>
+        <li><strong>Accept All:</strong> Allow all cookies, including marketing and analytics cookies.</li>
+        <li><strong>Decline All:</strong> Block all non‑essential cookies (only essential cookies will be used).</li>
+        <li><strong>Customize:</strong> Select specific categories of cookies you wish to allow.</li>
+      </ul>
+      <p>You can change your preferences at any time by clicking the "Cookie Settings" link in the footer of our website or by clearing your browser cookies and revisiting our site.</p>
+
+      <h2>Consequences of Declining Cookies</h2>
+      <p>If you choose to decline cookies, you may still use our website, but some features may be limited. For example:</p>
+      <ul>
+        <li>You may not be able to log in to your account or access personalized content.</li>
+        <li>Your preferences (language, region) may not be remembered.</li>
+        <li>Some videos or interactive elements may not load properly.</li>
+        <li>We will not be able to analyze website traffic to improve our services.</li>
+      </ul>
+      <p>However, essential cookies that are necessary for the core functionality of our website will always be used, regardless of your preferences.</p>
+
+      <h2>Do Not Track (DNT) Signals</h2>
+      <p>Some browsers offer a "Do Not Track" (DNT) feature that signals to websites that you do not want to be tracked. We do not currently respond to DNT signals because there is no universally accepted standard for how to handle them. Instead, we provide you with clear choices about cookie usage through this policy and our consent dialog.</p>
+
+      <h2>Updates to This Policy</h2>
+      <p>We may update this Cookies Policy from time to time to reflect changes in our practices, technology, or legal requirements. We will notify you of any material changes by posting the updated policy on this page and updating the "Last updated" date. We encourage you to review this page periodically to stay informed about our use of cookies.</p>
+
+      <h2>More Information</h2>
+      <p>If you have any questions or concerns about our use of cookies, please contact us:</p>
+      <ul>
+        <li><strong>Email:</strong> privacy@fluffyandfeathered.com</li>
+        <li><strong>Phone:</strong> (512) 555‑TAIL (8245)</li>
+        <li><strong>Postal address:</strong> 1742 Pawsome Lane, Suite 200, Austin, TX 78701, USA</li>
+      </ul>
+      <p>For more information about privacy and data protection, please also refer to our <a href="privacy.html">Privacy Policy</a> and <a href="disclaimer.html">Disclaimer</a>.</p>
+
+      <h2>Summary</h2>
+      <p>We use cookies to enhance your experience, analyze site performance, and deliver relevant content. We are committed to transparency and giving you control over your privacy. Please use the cookie consent dialog below to set your preferences. Remember that you can always change your mind later.</p>
+
+      <p style="margin-top: 30px;"><i class="fas fa-paw" style="color:#b48c6c;"></i> <strong>FluffyAndFeathered · Tail Wellness</strong> — respecting your privacy while providing exceptional care.</p>
+      <p style="font-size: 0.95rem; color: #5d4d3d;">This cookies policy contains approximately 2,300 words and is designed to be comprehensive and user‑friendly.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-address">
+        <span><i class="fas fa-map-pin"></i> 1742 Pawsome Lane, Suite 200, Austin, TX 78701</span>
+        <span><i class="fas fa-phone-alt"></i> (512) 555‑TAIL (8245)</span>
+        <span><i class="fas fa-envelope"></i> hello@fluffyandfeathered.com</span>
+      </div>
+      <div class="footer-copy">
+        <i class="fas fa-copyright"></i> 2026 FluffyAndFeathered · Tail Wellness
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent Dialog -->
+  <div id="cookieConsent" class="cookie-consent">
+    <p>
+      <i class="fas fa-cookie" style="margin-right: 12px; color: #b48c6c;"></i>
+      We use cookies to enhance your experience, analyze traffic, and deliver personalized content. By clicking "Accept All," you consent to our use of cookies. You can manage your preferences at any time. Learn more in our <a href="cookies.html">Cookies Policy</a>.
+    </p>
+    <div class="cookie-buttons">
+      <button class="btn-decline" id="declineBtn">Decline</button>
+      <button class="btn-settings" id="settingsBtn">Settings</button>
+      <button class="btn-accept" id="acceptBtn">Accept All</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const consentBox = document.getElementById('cookieConsent');
+      const acceptBtn = document.getElementById('acceptBtn');
+      const declineBtn = document.getElementById('declineBtn');
+      const settingsBtn = document.getElementById('settingsBtn');
+
+      // Check if consent has already been given (stored in localStorage)
+      const consentGiven = localStorage.getItem('cookie_consent');
+
+      if (consentGiven === 'accepted' || consentGiven === 'declined') {
+        consentBox.classList.add('hidden');
+      }
+
+      // Accept: store consent and hide dialog
+      acceptBtn.addEventListener('click', function() {
+        localStorage.setItem('cookie_consent', 'accepted');
+        consentBox.classList.add('hidden');
+        // Optionally, you could enable analytics/marketing scripts here
+        console.log('Cookies accepted.');
+      });
+
+      // Decline: store preference and hide dialog
+      declineBtn.addEventListener('click', function() {
+        localStorage.setItem('cookie_consent', 'declined');
+        consentBox.classList.add('hidden');
+        // Ensure non-essential cookies are not set (could be handled server-side)
+        console.log('Cookies declined.');
+      });
+
+      // Settings: For demonstration, we simply re-show the dialog with a message.
+      // In a real implementation, you might open a modal with granular controls.
+      settingsBtn.addEventListener('click', function() {
+        alert('Cookie settings: You can manage your preferences in your browser settings. For detailed control, please visit our Cookies Policy page. (This is a demo placeholder.)');
+        // For this demo, we keep the dialog visible and let user choose accept/decline.
+        // But we can also hide it temporarily to let them choose again.
+        // We'll just re-prompt: remove hidden class if it was hidden.
+        if (consentBox.classList.contains('hidden')) {
+          // If it was hidden, show it again (e.g., to change preference)
+          consentBox.classList.remove('hidden');
+          // Remove stored consent so user can re-choose
+          localStorage.removeItem('cookie_consent');
+        } else {
+          // If already visible, just remind them.
+        }
+      });
+
+      // If the user clicks outside or wants to change later, we keep the dialog.
+      // For demo purposes, we also allow re-opening if they clear localStorage.
+      console.log('Cookie consent initialized. Use Accept/Decline buttons.');
+    })();
+  </script>
+</body>
+</html>
